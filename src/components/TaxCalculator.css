@@ -1,0 +1,323 @@
+.tax-calculator {
+  padding: 4rem 0;
+  background: var(--bg-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.tax-calculator::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.calculator-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  background: var(--bg-card);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  z-index: 1;
+  border: 1px solid var(--border-color);
+}
+
+.calculator-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  color: var(--text-dark);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.calculator-inputs {
+  margin-bottom: 3rem;
+}
+
+.input-group {
+  margin-bottom: 2rem;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.slider-container {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.income-slider {
+  width: 100%;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--bg-darker);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.income-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+  transition: all 0.3s;
+  border: 2px solid var(--bg-card);
+}
+
+.income-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.6);
+}
+
+.income-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  cursor: pointer;
+  border: 2px solid var(--bg-card);
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+  transition: all 0.3s;
+}
+
+.income-slider::-moz-range-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.6);
+}
+
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: var(--text-light);
+  margin-top: 0.5rem;
+}
+
+.income-input,
+.expenses-input {
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.3s;
+  background: var(--bg-darker);
+  color: var(--text-dark);
+  letter-spacing: -0.01em;
+}
+
+.income-input:focus,
+.expenses-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.tax-system-select {
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  background: var(--bg-darker);
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: all 0.3s;
+  letter-spacing: -0.01em;
+}
+
+.tax-system-select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.calculator-result {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.result-card {
+  flex: 1;
+  min-width: 220px;
+  padding: 2rem;
+  border-radius: 1rem;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid transparent;
+}
+
+.result-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.result-card:hover::before {
+  left: 100%;
+}
+
+.result-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.income-card {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: var(--white);
+}
+
+.tax-card {
+  background: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
+  color: var(--white);
+}
+
+.net-card {
+  background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+  color: var(--white);
+}
+
+.result-label {
+  font-size: 0.875rem;
+  opacity: 0.9;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.result-value {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.income-value {
+  font-size: 2.5rem;
+}
+
+.tax-value {
+  font-size: 2rem;
+}
+
+.net-value {
+  font-size: 2.5rem;
+}
+
+.result-percentage {
+  font-size: 1rem;
+  opacity: 0.9;
+  margin-top: 0.75rem;
+  font-weight: 500;
+}
+
+.tax-breakdown {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.tax-breakdown small {
+  display: block;
+  font-size: 0.75rem;
+  opacity: 0.9;
+  margin-top: 0.5rem;
+  line-height: 1.4;
+}
+
+.result-arrow {
+  font-size: 2rem;
+  color: var(--text-light);
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.taxable-base {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: var(--bg-darker);
+  border-radius: 0.75rem;
+  text-align: center;
+  color: var(--text-dark);
+  border: 1px solid var(--border-color);
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+}
+
+.input-hint {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--text-light);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .calculator-result {
+    flex-direction: column;
+  }
+
+  .result-arrow {
+    transform: rotate(90deg);
+    margin: 0.5rem 0;
+  }
+
+  .calculator-title {
+    font-size: 1.75rem;
+  }
+
+  .result-value {
+    font-size: 1.5rem;
+  }
+
+  .income-value,
+  .net-value {
+    font-size: 1.75rem;
+  }
+
+  .calculator-container {
+    padding: 2rem 1.5rem;
+  }
+}
